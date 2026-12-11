@@ -1,0 +1,17 @@
+services: 
+  postgres: 
+    image: postgis/postgis:17-3.5
+    container_name: hinge-postgres
+    restart: unless-stopped
+    environment: 
+      POSTGRES_USER: hinge
+      POSTGRES_PASSWORD: local_dev_password
+      POSTGRES_DB: hinge_db
+    ports: 
+      - "5432:5432"
+    volumes: 
+      - postgres_data:/var/lib/postgres/data 
+
+
+volumes: 
+  postgres_data: 
